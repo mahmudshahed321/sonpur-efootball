@@ -7,16 +7,14 @@
   <title>Sonpur eFootball Community</title>
 
   <link rel="stylesheet" href="style.css">
-
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
   <header class="navbar">
-
     <div class="logo-section">
-      <img src="sefc.jpeg" width="40">
+      <img src="sefc.jpeg" alt="Sonpur eFootball Community Logo" width="40">
       <span>Sonpur eFootball Community</span>
     </div>
 
@@ -30,37 +28,35 @@
         <li><a href="#about">About</a></li>
         <li><a href="#players">Players</a></li>
         <li><a href="#tournament">Tournament</a></li>
+        <li><a href="#hallOfFame">Hall of Fame</a></li>
         <li><a href="#register">Register</a></li>
         <li><a href="#" id="resultNavBtn">Result Submit</a></li>
+        <li><a href="#admin">Admin</a></li>
       </ul>
     </nav>
   </header>
 
   <section class="hero" id="home">
     <h1>Welcome To Sonpur eFootball Community</h1>
-    <p>eFootball Gaming Community </p>
+    <p>eFootball Gaming Community</p>
 
     <div class="hero-buttons">
-      <!-- প্লেয়ার রেজিস্ট্রেশনের জন্য নতুন আইডি যুক্ত বাটন -->
       <a href="#" id="playerRegBtn" class="btn">
         Player Registration
       </a>
-
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2naDtpc9QOVXB8CaEKu25Avv2Jx5xy6TtylytV4Hbw-js2Q/viewform?usp=publish-editor"
-        target="_blank" class="btn">
+        target="_blank" rel="noopener noreferrer" class="btn">
         Tournament Registration
       </a>
-      <button id="heroResultBtn" class="btn" style="border: none; cursor: pointer; font-family: inherit;">
+      <button type="button" id="heroResultBtn" class="btn" style="border: none; cursor: pointer; font-family: inherit;">
         Tournament Result Submit
       </button>
     </div>
   </section>
 
-
   <section id="tournament" class="section">
     <h2>Tournament Hub & Fixtures</h2>
 
-    <!-- আপকামিং টুর্নামেন্ট ওভারভিউ -->
     <div class="tournament-box">
       <span class="badge-live">UPCOMING</span>
       <h3>SONPUR eFOOTBALL WINTER CLASH</h3>
@@ -75,12 +71,11 @@
           Smart Assist: <strong>OFF</strong> | Match Time: <strong>10 Min</strong>
         </div>
       </div>
-      <a href="https://forms.gle/TOURNAMENTFORM" target="_blank" class="btn">
+      <a href="https://forms.gle/TOURNAMENTFORM" target="_blank" rel="noopener noreferrer" class="btn">
         Register Tournament
       </a>
     </div>
 
-    <!-- ট্যাব বাটন -->
     <div class="tournament-tabs">
       <button type="button" class="tab-btn active" data-tab="rulesTab">Rules & Regulations</button>
       <button type="button" class="tab-btn" data-tab="scheduleTab">Match Schedule</button>
@@ -147,22 +142,23 @@
         </div>
       </div>
     </div>
-    <div class="toolbar-row">
-      <h3>Match Schedule</h3>
-      <div class="filter-group">
-        <input type="text" id="scheduleSearchInput" class="ui-input" placeholder="Search match, round or player...">
-        <select id="scheduleStatusSelect" class="ui-select">
-          <option value="ALL">All Status</option>
-          <option value="Scheduled">Scheduled</option>
-          <option value="Upcoming">Upcoming</option>
-          <option value="Completed">Completed</option>
-        </select>
-      </div>
-    </div>
-    <!-- ২. ম্যাচ শিডিউল (Supabase থেকে ডাইনামিক) -->
+
+    <!-- ২. ম্যাচ শিডিউল -->
     <div id="scheduleTab" class="tab-panel">
       <div class="info-card">
-        <h3>Match Schedule</h3>
+        <div class="toolbar-row">
+          <h3>Match Schedule</h3>
+          <div class="filter-group">
+            <input type="text" id="scheduleSearchInput" class="ui-input" placeholder="Search match, round or player...">
+            <select id="scheduleStatusSelect" class="ui-select">
+              <option value="ALL">All Status</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
         <div class="table-responsive">
           <table class="tournament-table">
             <thead>
@@ -181,6 +177,7 @@
             </tbody>
           </table>
         </div>
+
         <!-- Quick Match Result Auto-Update -->
         <div class="result-updater-box" style="margin-top: 25px;">
           <h4>Quick Match Result Update (Auto Points Table)</h4>
@@ -188,8 +185,8 @@
             <select id="matchSelect" name="matchId" required>
               <option value="">Select Match</option>
             </select>
-            <input type="number" id="p1Goals" name="p1Goals" min="0" placeholder="Player 1 Goals" required />
-            <input type="number" id="p2Goals" name="p2Goals" min="0" placeholder="Player 2 Goals" required />
+            <input type="number" id="p1Goals" name="p1Goals" min="0" placeholder="Player 1 Goals" required>
+            <input type="number" id="p2Goals" name="p2Goals" min="0" placeholder="Player 2 Goals" required>
             <button type="submit" class="btn">Update & Calculate</button>
           </form>
           <p id="autoResultMessage" style="margin-top: 10px; font-weight: 600;"></p>
@@ -197,7 +194,7 @@
       </div>
     </div>
 
-    <!-- ৩. পয়েন্ট টেবিল (Supabase থেকে ডাইনামিক) ও নকআউট ব্র্যাকেট -->
+    <!-- ৩. পয়েন্ট টেবিল ও নকআউট ব্র্যাকেট -->
     <div id="standingsTab" class="tab-panel">
       <div class="info-card">
         <h3>Points Table</h3>
@@ -239,36 +236,34 @@
     </div>
   </section>
 
-
   <section id="players" class="section">
-
     <h2>Registered Players</h2>
 
+    <div class="toolbar-row" style="justify-content: center;">
+      <input type="text" id="playerSearchInput" class="ui-input" placeholder="Search player by name, ID or division...">
+    </div>
+
     <div class="player-container">
-
-
       <div class="player-card">
-        <img src="mamudshahed.jpeg">
+        <img src="mamudshahed.jpg" alt="Mahmud Shahed">
         <h3>Mahmud Shahed</h3>
         <p>Game Username: SHA_MAI_ASB</p>
         <p>Highest Division: Division 1</p>
       </div>
 
       <div class="player-card">
-        <img src="shuvo.jpeg">
+        <img src="shuvo.jpeg" alt="Arifur Rahman Shuvo">
         <h3>Arifur Rahman Shuvo</h3>
         <p>Game Username: SpiderShuvoo</p>
         <p>Highest Division: Division 1</p>
       </div>
 
-
       <div class="player-card">
-        <img src="sefc.jpeg" alt="New Player">
+        <img src="sefc.jpeg" alt="Saif Uddin Maruf">
         <h3>Saif Uddin Maruf</h3>
-        <p>Game Username:SaifMaruf10 </p>
+        <p>Game Username: SaifMaruf10</p>
         <p>Highest Division: Division 2</p>
       </div>
-
 
       <div class="player-card">
         <img src="sefc.jpeg" alt="New Player">
@@ -276,17 +271,22 @@
         <p>ID: 789</p>
         <p>Highest Division: Division 1</p>
       </div>
-
-
     </div>
+  </section>
 
+  <section id="hallOfFame" class="section">
+    <h2>Champions & Hall of Fame</h2>
+    <p style="text-align: center; color: #ccc; margin-top: -18px; margin-bottom: 28px;">
+      Sonpur eFootball Community-এর প্রাক্তন চ্যাম্পিয়ন ও রানার্স-আপদের গৌরবময় রেকর্ড
+    </p>
+
+    <div id="hallOfFameGrid" class="hof-grid">
+      <p style="text-align: center; grid-column: 1 / -1; color: #aaa;">Loading Hall of Fame records...</p>
     </div>
-
   </section>
 
   <section id="about" class="section">
     <h2>About Community</h2>
-
     <p>
       Sonpur eFootball Community হলো একটি প্রতিযোগিতামূলক eFootball গেমিং কমিউনিটি।
       এখানে সকল প্লেয়ার রেজিস্ট্রেশন করতে পারবেন, টুর্নামেন্টে অংশ নিতে পারবেন
@@ -294,17 +294,13 @@
     </p>
   </section>
 
-
   <section id="register" class="section">
-
     <h2>Registration Portal</h2>
 
     <div class="register-grid">
-
       <div class="register-card">
         <h3>Player Registration</h3>
 
-        <!-- ব্যাকএন্ডের সাথে যুক্ত প্লেয়ার রেজিস্ট্রেশন ফর্ম -->
         <form id="playerRegistrationForm" enctype="multipart/form-data">
           <div style="margin-bottom: 10px;">
             <label style="display:block; font-size: 14px; margin-bottom: 4px;">Player Name:</label>
@@ -359,7 +355,7 @@
           <li>Mobile Number</li>
         </ul>
 
-        <a href="https://forms.gle/TOURNAMENTFORM" target="_blank" class="btn">
+        <a href="https://forms.gle/TOURNAMENTFORM" target="_blank" rel="noopener noreferrer" class="btn">
           Join Tournament
         </a>
       </div>
@@ -367,30 +363,29 @@
       <div class="register-card">
         <h3>Tournament Result Submit</h3>
 
-        <!-- আমাদের ব্যাকএন্ডের সাথে যুক্ত ফর্ম -->
         <form id="websiteResultForm" enctype="multipart/form-data">
           <div style="margin-bottom: 10px;">
             <label style="display:block; font-size: 14px; margin-bottom: 4px;">Player Name:</label>
             <input type="text" name="playerName" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
           </div>
 
           <div style="margin-bottom: 10px;">
             <label style="display:block; font-size: 14px; margin-bottom: 4px;">Game ID / Konami ID:</label>
             <input type="text" name="gameId" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
           </div>
 
           <div style="margin-bottom: 10px;">
             <label style="display:block; font-size: 14px; margin-bottom: 4px;">Opponent Name:</label>
             <input type="text" name="opponentName" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
           </div>
 
           <div style="margin-bottom: 10px;">
             <label style="display:block; font-size: 14px; margin-bottom: 4px;">Mobile Number:</label>
             <input type="text" name="mobileNumber" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
           </div>
 
           <div style="margin-bottom: 10px;">
@@ -405,30 +400,29 @@
         </form>
         <div id="formResponseMessage" style="margin-top: 10px; font-weight: bold; text-align: center;"></div>
       </div>
-
     </div>
-
   </section>
+
   <section id="admin" class="section">
     <h2>Admin Control Panel</h2>
 
-    <!-- পিন লগইন বক্স -->
     <div id="adminLoginBox" class="info-card" style="max-width: 420px; margin: 0 auto; text-align: center;">
       <h3>Admin Access</h3>
-      <p style="margin-bottom: 12px; color: #ccc;">সাবমিট হওয়া রেজাল্ট ও প্লেয়ার ম্যানেজ করতে অ্যাডমিন পিন দিন:</p>
+      <p style="margin-bottom: 12px; color: #ccc;">সাবমিট হওয়া রেজাল্ট, ম্যাচ শিডিউল ও প্লেয়ার ম্যানেজ করতে অ্যাডমিন পিন
+        দিন:</p>
       <input type="password" id="adminPinInput" placeholder="Enter Admin PIN"
         style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #3a3a3a; background: #141414; color: #fff; margin-bottom: 12px;">
       <button type="button" id="adminLoginBtn" class="btn" style="width: 100%;">Unlock Admin Panel</button>
       <p id="adminAuthMsg" style="margin-top: 10px; font-weight: 600;"></p>
     </div>
 
-    <!-- লগইন সফল হলে এই ড্যাশবোর্ডটি খুলবে -->
     <div id="adminDashboard" style="display: none; margin-top: 25px;">
       <div class="info-card" style="margin-bottom: 25px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <h3>Submitted Match Results & Screenshots</h3>
           <button type="button" id="refreshAdminBtn" class="btn">Refresh Data</button>
         </div>
+
         <div class="table-responsive">
           <table class="tournament-table">
             <thead>
@@ -445,6 +439,55 @@
             <tbody id="adminSubmissionsBody">
               <tr>
                 <td colspan="7" style="text-align: center;">No submissions loaded.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-bottom: 25px;">
+        <h3 id="adminMatchFormTitle">Add New Match Schedule</h3>
+
+        <form id="adminMatchForm"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px;">
+          <input type="hidden" id="editMatchId" value="">
+
+          <input type="text" id="adminMatchCode" class="ui-input" placeholder="Match Code (e.g. M-01)" required>
+          <input type="text" id="adminRoundName" class="ui-input" placeholder="Round (e.g. Group A / QF)" required>
+          <input type="text" id="adminPlayerOne" class="ui-input" placeholder="Player 1 Name" required>
+          <input type="text" id="adminPlayerTwo" class="ui-input" placeholder="Player 2 Name" required>
+          <input type="text" id="adminMatchTime" class="ui-input" placeholder="Time (e.g. 9:40 PM)"
+            value="9:40 PM - 10:00 PM">
+
+          <select id="adminMatchStatus" class="ui-select">
+            <option value="Scheduled">Scheduled</option>
+            <option value="Upcoming">Upcoming</option>
+            <option value="Completed">Completed</option>
+          </select>
+
+          <div style="grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" id="saveMatchBtn" class="btn">Save Match Schedule</button>
+            <button type="button" id="cancelEditMatchBtn" class="btn"
+              style="background: #333; color: #fff; display: none;">Cancel Edit</button>
+          </div>
+        </form>
+        <p id="adminMatchMsg" style="margin-top: 10px; font-weight: 600;"></p>
+
+        <div class="table-responsive" style="margin-top: 20px;">
+          <table class="tournament-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Round</th>
+                <th>Match</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminScheduleBody">
+              <tr>
+                <td colspan="6" style="text-align: center;">No matches loaded.</td>
               </tr>
             </tbody>
           </table>
@@ -473,6 +516,57 @@
           </table>
         </div>
       </div>
+
+      <div class="info-card" style="margin-top: 25px;">
+        <h3>Manage Champions & Hall of Fame</h3>
+
+        <form id="adminHofForm" enctype="multipart/form-data"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
+          <input type="text" name="tournament_name" class="ui-input"
+            placeholder="Tournament Name (e.g. Winter Clash 2026)" required>
+          <input type="text" name="season_year" class="ui-input" placeholder="Season / Year (e.g. Season 1 - 2026)">
+          <input type="text" name="champion_name" class="ui-input" placeholder="Champion Player Name" required>
+          <input type="text" name="runner_up_name" class="ui-input" placeholder="Runner-Up Player Name" required>
+          <input type="text" name="final_score" class="ui-input" placeholder="Final Score (e.g. 3 - 1)">
+          <input type="text" name="highlight_note" class="ui-input"
+            placeholder="Record / Note (e.g. Unbeaten Champion)">
+
+          <div>
+            <label style="display:block; font-size: 12px; color:#00ff99; margin-bottom:4px;">Champion Photo:</label>
+            <input type="file" name="championPhoto" accept="image/*" class="ui-input" style="width:100%;">
+          </div>
+
+          <div>
+            <label style="display:block; font-size: 12px; color:#ccc; margin-bottom:4px;">Runner-Up Photo:</label>
+            <input type="file" name="runnerUpPhoto" accept="image/*" class="ui-input" style="width:100%;">
+          </div>
+
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn">Add to Hall of Fame</button>
+          </div>
+        </form>
+        <p id="adminHofMsg" style="margin-top: 10px; font-weight: 600;"></p>
+
+        <div class="table-responsive" style="margin-top: 20px;">
+          <table class="tournament-table">
+            <thead>
+              <tr>
+                <th>Tournament</th>
+                <th>Season</th>
+                <th>Champion</th>
+                <th>Runner-Up</th>
+                <th>Final Score</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminHofBody">
+              <tr>
+                <td colspan="6" style="text-align: center;">No Hall of Fame records yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -480,111 +574,107 @@
     <p>
       © 2026 Sonpur eFootball Community | All Rights Reserved
     </p>
-
-    <!-- Popup Modal for Tournament Result Submit -->
-    <div id="resultModal" class="modal">
-      <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
-        <span class="close-btn" id="closeModal">&times;</span>
-        <h3>Tournament Result Submit</h3>
-        <p>আপনার ম্যাচের তথ্য এবং স্ক্রিনশট নিচে জমা দিন:</p>
-
-        <!-- মডালের ভেতরের ফর্ম -->
-        <form id="modalResultForm" enctype="multipart/form-data">
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px;">Player Name:</label>
-            <input type="text" name="playerName" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px;">Game ID / Konami ID:</label>
-            <input type="text" name="gameId" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px;">Opponent Name:</label>
-            <input type="text" name="opponentName" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px;">Mobile Number:</label>
-            <input type="text" name="mobileNumber" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px;">Match Screenshot:</label>
-            <input type="file" name="screenshot" accept="image/*" required style="width: 100%;">
-          </div>
-
-          <button type="submit" class="btn"
-            style="width: 100%; border: none; cursor: pointer; font-family: inherit; background: #28a745; color: white; padding: 10px;">
-            Submit Result
-          </button>
-        </form>
-        <div id="modalResponseMessage" style="margin-top: 10px; font-weight: bold; text-align: center;"></div>
-      </div>
-    </div>
-
-    <!-- Popup Modal for Player Registration -->
-    <div id="playerModal" class="modal">
-      <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
-        <span class="close-btn" id="closePlayerModal">&times;</span>
-        <h3>Player Registration</h3>
-        <p>আপনার সঠিক তথ্য এবং ছবি নিচে জমা দিন:</p>
-
-        <!-- প্লেয়ার রেজিস্ট্রেশন মডাল ফর্ম -->
-        <form id="modalPlayerRegistrationForm" enctype="multipart/form-data">
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Player Name:</label>
-            <input type="text" name="playerName" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Game User ID:</label>
-            <input type="text" name="gameID" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Highest Division:</label>
-            <input type="text" name="highestDivision" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Facebook Profile
-              Link:</label>
-            <input type="text" name="facebookProfile" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Mobile Number:</label>
-            <input type="text" name="mobileNumber" required
-              style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
-          </div>
-
-          <div style="margin-bottom: 10px; text-align: left;">
-            <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Passport Size Photo:</label>
-            <input type="file" name="photo" accept="image/*" required style="width: 100%; color: #fff;">
-          </div>
-
-          <button type="submit" class="btn"
-            style="width: 100%; border: none; cursor: pointer; font-family: inherit; background: #00ff99; color: black; padding: 10px;">
-            Register Now
-          </button>
-        </form>
-        <div id="modalPlayerResponseMessage" style="margin-top: 10px; font-weight: bold; text-align: center;"></div>
-      </div>
-    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Popup Modal for Tournament Result Submit -->
+  <div id="resultModal" class="modal">
+    <div class="modal-content-box" style="max-height: 80vh; overflow-y: auto;">
+      <span class="close-icon" id="closeModal">&times;</span>
+      <h3>Tournament Result Submit</h3>
+      <p>আপনার ম্যাচের তথ্য এবং স্ক্রিনশট নিচে জমা দিন:</p>
 
+      <form id="modalResultForm" enctype="multipart/form-data">
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px;">Player Name:</label>
+          <input type="text" name="playerName" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px;">Game ID / Konami ID:</label>
+          <input type="text" name="gameId" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px;">Opponent Name:</label>
+          <input type="text" name="opponentName" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px;">Mobile Number:</label>
+          <input type="text" name="mobileNumber" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px;">Match Screenshot:</label>
+          <input type="file" name="screenshot" accept="image/*" required style="width: 100%;">
+        </div>
+
+        <button type="submit" class="btn"
+          style="width: 100%; border: none; cursor: pointer; font-family: inherit; background: #28a745; color: white; padding: 10px;">
+          Submit Result
+        </button>
+      </form>
+      <div id="modalResponseMessage" style="margin-top: 10px; font-weight: bold; text-align: center;"></div>
+    </div>
+  </div>
+
+  <!-- Popup Modal for Player Registration -->
+  <div id="playerModal" class="modal">
+    <div class="modal-content-box" style="max-height: 80vh; overflow-y: auto;">
+      <span class="close-icon" id="closePlayerModal">&times;</span>
+      <h3>Player Registration</h3>
+      <p>আপনার সঠিক তথ্য এবং ছবি নিচে জমা দিন:</p>
+
+      <form id="modalPlayerRegistrationForm" enctype="multipart/form-data">
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Player Name:</label>
+          <input type="text" name="playerName" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Game User ID:</label>
+          <input type="text" name="gameId" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Highest Division:</label>
+          <input type="text" name="highestDivision" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Facebook Profile Link:</label>
+          <input type="text" name="facebookProfile" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Mobile Number:</label>
+          <input type="text" name="mobileNumber" required
+            style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; color: #000;">
+        </div>
+
+        <div style="margin-bottom: 10px; text-align: left;">
+          <label style="display:block; font-size: 14px; margin-bottom: 4px; color: #fff;">Passport Size Photo:</label>
+          <input type="file" name="photo" accept="image/*" required style="width: 100%; color: #fff;">
+        </div>
+
+        <button type="submit" class="btn"
+          style="width: 100%; border: none; cursor: pointer; font-family: inherit; background: #00ff99; color: black; padding: 10px;">
+          Register Now
+        </button>
+      </form>
+      <div id="modalPlayerResponseMessage" style="margin-top: 10px; font-weight: bold; text-align: center;"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 
 </html>

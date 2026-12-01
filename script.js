@@ -1,3 +1,8 @@
+let savedAdminPin = "";
+let cachedAdminMatches = [];
+let cachedScheduleData = [];
+let cachedPlayersData = [];
+
 document.addEventListener("DOMContentLoaded", function () {
   // ১. মোবাইল মেনু টগল
   const menuToggle = document.getElementById("menu-toggle");
@@ -45,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const formData = new FormData(this);
       const messageDiv = document.getElementById("formResponseMessage");
       if (messageDiv) {
-        messageDiv.style.color = "blue";
+        messageDiv.style.color = "#00ff99";
         messageDiv.textContent = "Submitting result, please wait...";
       }
 
@@ -58,19 +63,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (result.success) {
           if (messageDiv) {
-            messageDiv.style.color = "green";
+            messageDiv.style.color = "#00ff99";
             messageDiv.textContent = "Result Submitted Successfully to Database!";
           }
           this.reset();
-        } else {
-          if (messageDiv) {
-            messageDiv.style.color = "red";
-            messageDiv.textContent = "Error: " + result.error;
-          }
+        } else if (messageDiv) {
+          messageDiv.style.color = "#ff6b6b";
+          messageDiv.textContent = "Error: " + result.error;
         }
       } catch (error) {
         if (messageDiv) {
-          messageDiv.style.color = "red";
+          messageDiv.style.color = "#ff6b6b";
           messageDiv.textContent = "Error: " + error.message;
         }
       }
@@ -85,12 +88,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const formData = new FormData(this);
       const messageDiv = document.getElementById("modalResponseMessage");
       if (messageDiv) {
-        messageDiv.style.color = "blue";
+        messageDiv.style.color = "#00ff99";
         messageDiv.textContent = "Submitting result, please wait...";
       }
 
       try {
-        const response = await fetch("/submit-result", {
+        const response = await fetch("/api/submit-result", {
           method: "POST",
           body: formData
         });
@@ -98,19 +101,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (result.success) {
           if (messageDiv) {
-            messageDiv.style.color = "green";
+            messageDiv.style.color = "#00ff99";
             messageDiv.textContent = "Result Submitted Successfully to Database!";
           }
           this.reset();
-        } else {
-          if (messageDiv) {
-            messageDiv.style.color = "red";
-            messageDiv.textContent = "Error: " + result.error;
-          }
+        } else if (messageDiv) {
+          messageDiv.style.color = "#ff6b6b";
+          messageDiv.textContent = "Error: " + result.error;
         }
       } catch (error) {
         if (messageDiv) {
-          messageDiv.style.color = "red";
+          messageDiv.style.color = "#ff6b6b";
           messageDiv.textContent = "Error: " + error.message;
         }
       }
@@ -125,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const formData = new FormData(this);
       const messageDiv = document.getElementById("playerFormResponseMessage");
       if (messageDiv) {
-        messageDiv.style.color = "blue";
+        messageDiv.style.color = "#00ff99";
         messageDiv.textContent = "Registering player, please wait...";
       }
 
@@ -138,20 +139,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (result.success) {
           if (messageDiv) {
-            messageDiv.style.color = "green";
+            messageDiv.style.color = "#00ff99";
             messageDiv.textContent = "Registration Successful! Added to Player List.";
           }
           this.reset();
           loadRegisteredPlayers();
-        } else {
-          if (messageDiv) {
-            messageDiv.style.color = "red";
-            messageDiv.textContent = "Error: " + result.error;
-          }
+        } else if (messageDiv) {
+          messageDiv.style.color = "#ff6b6b";
+          messageDiv.textContent = "Error: " + result.error;
         }
       } catch (error) {
         if (messageDiv) {
-          messageDiv.style.color = "red";
+          messageDiv.style.color = "#ff6b6b";
           messageDiv.textContent = "Error: " + error.message;
         }
       }
@@ -190,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const formData = new FormData(this);
       const messageDiv = document.getElementById("modalPlayerResponseMessage");
       if (messageDiv) {
-        messageDiv.style.color = "blue";
+        messageDiv.style.color = "#00ff99";
         messageDiv.textContent = "Registering player, please wait...";
       }
 
@@ -203,31 +202,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (result.success) {
           if (messageDiv) {
-            messageDiv.style.color = "green";
+            messageDiv.style.color = "#00ff99";
             messageDiv.textContent = "Registration Successful! Added to Player List.";
           }
           this.reset();
           if (playerModal) playerModal.style.display = "none";
           loadRegisteredPlayers();
-        } else {
-          if (messageDiv) {
-            messageDiv.style.color = "red";
-            messageDiv.textContent = "Error: " + result.error;
-          }
+        } else if (messageDiv) {
+          messageDiv.style.color = "#ff6b6b";
+          messageDiv.textContent = "Error: " + result.error;
         }
       } catch (error) {
         if (messageDiv) {
-          messageDiv.style.color = "red";
+          messageDiv.style.color = "#ff6b6b";
           messageDiv.textContent = "Error: " + error.message;
         }
       }
     });
   }
 
-  // ওয়েবসাইট লোড হওয়ার সাথেই প্লেয়ারদের তালিকা ফেচ করবে
-  loadRegisteredPlayers();
-
-  // ৯. টুর্নামেন্ট ট্যাব কন্ট্রোল (Rules, Schedule, Points Table & Bracket)
+  // ৮. টুর্নামেন্ট ট্যাব কন্ট্রোল
   const tabButtons = document.querySelectorAll(".tab-btn");
   const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -246,12 +240,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ১০. Supabase থেকে ম্যাচ শিডিউল ও পয়েন্ট টেবিল লোড
+  // ৯. প্রাথমিক ডেটা লোড ও ফিল্টার লিসেনার
+  loadRegisteredPlayers();
   loadMatchSchedule();
   loadPointsTable();
+  loadHallOfFame();
+  document.getElementById("scheduleSearchInput")?.addEventListener("input", renderScheduleRows);
+  document.getElementById("scheduleStatusSelect")?.addEventListener("change", renderScheduleRows);
+  document.getElementById("playerSearchInput")?.addEventListener("input", renderPlayerCards);
 });
 
-// ১১. অটো পয়েন্ট টেবিল আপডেট ফর্ম সাবমিট লজিক
+// ১০. অটো পয়েন্ট টেবিল আপডেট ফর্ম সাবমিট লজিক
 const autoResultForm = document.getElementById("autoResultForm");
 if (autoResultForm) {
   autoResultForm.addEventListener("submit", async function (e) {
@@ -297,56 +296,55 @@ if (autoResultForm) {
   });
 }
 
-// ৮. ডাটাবেজ থেকে প্লেয়ার লোড করে ওয়েবসাইটে দেখানোর ফাংশন
+// ১১. ডাটাবেজ থেকে প্লেয়ার লোড করা
 async function loadRegisteredPlayers() {
   try {
     const response = await fetch("/api/players");
     const result = await response.json();
 
     if (result.success && Array.isArray(result.data) && result.data.length > 0) {
-      const playerContainer = document.querySelector(".player-container");
-      if (playerContainer) {
-        playerContainer.innerHTML = "";
-
-        result.data.forEach((player) => {
-          const playerCard = document.createElement("div");
-          playerCard.className = "player-card";
-
-          const photoSrc = player.photo
-            ? "/uploads/" + player.photo
-            : "sefc.jpeg";
-
-          const gameUsername = player.game_name || player.game_id || "N/A";
-
-          playerCard.innerHTML =
-            '<img src="' +
-            photoSrc +
-            '" alt="' +
-            (player.player_name || "Player") +
-            '" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;">' +
-            "<h3>" +
-            (player.player_name || "") +
-            "</h3>" +
-            "<p>Game Username: " +
-            gameUsername +
-            "</p>" +
-            "<p>Highest Division: " +
-            (player.highest_division || "") +
-            "</p>" +
-            '<p><a href="' +
-            (player.facebook_profile || "#") +
-            '" target="_blank" style="color: #00ff99; text-decoration: none;">Facebook Profile</a></p>';
-
-          playerContainer.appendChild(playerCard);
-        });
-      }
+      cachedPlayersData = result.data;
+      renderPlayerCards();
     }
   } catch (error) {
     console.error("Failed to load players:", error);
   }
 }
 
-// Supabase থেকে ম্যাচ শিডিউল লোড করার ফাংশন
+function renderPlayerCards() {
+  if (!cachedPlayersData.length) return;
+  const container = document.querySelector(".player-container");
+  if (!container) return;
+
+  const q = (document.getElementById("playerSearchInput")?.value || "").toLowerCase().trim();
+  const filtered = cachedPlayersData.filter((p) => {
+    const str = `${p.player_name || ""} ${p.game_name || p.game_id || ""} ${p.highest_division || ""}`.toLowerCase();
+    return str.includes(q);
+  });
+
+  container.innerHTML = "";
+  if (!filtered.length) {
+    container.innerHTML = '<p style="text-align:center; grid-column:1/-1;">No matching players found.</p>';
+    return;
+  }
+
+  filtered.forEach((player) => {
+    const card = document.createElement("div");
+    card.className = "player-card";
+    const photoSrc = player.photo ? `/uploads/${player.photo}` : "sefc.jpeg";
+    const gameUsername = player.game_name || player.game_id || "N/A";
+
+    card.innerHTML =
+      `<img src="${photoSrc}" alt="${player.player_name || "Player"}" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;">` +
+      `<h3>${player.player_name || ""}</h3>` +
+      `<p>Game Username: ${gameUsername}</p>` +
+      `<p>Highest Division: ${player.highest_division || ""}</p>` +
+      `<p><a href="${player.facebook_profile || "#"}" target="_blank" style="color: #00ff99; text-decoration: none;">Facebook Profile</a></p>`;
+    container.appendChild(card);
+  });
+}
+
+// ১২. Supabase থেকে ম্যাচ শিডিউল লোড করা
 async function loadMatchSchedule() {
   const tbody = document.getElementById("scheduleTableBody");
   const matchSelect = document.getElementById("matchSelect");
@@ -361,54 +359,20 @@ async function loadMatchSchedule() {
     }
 
     if (result.success && Array.isArray(result.data) && result.data.length > 0) {
-      tbody.innerHTML = "";
+      cachedScheduleData = result.data;
+      renderScheduleRows();
 
-      result.data.forEach((match) => {
-        const statusText = match.status || "Scheduled";
-        let statusClass = "pending";
-        if (statusText.toLowerCase().includes("upcoming")) {
-          statusClass = "upcoming";
-        } else if (
-          statusText.toLowerCase().includes("done") ||
-          statusText.toLowerCase().includes("completed") ||
-          statusText.toLowerCase().includes("finished")
-        ) {
-          statusClass = "completed";
-        }
-
-        const hasScore =
-          match.player_one_goals !== null &&
-          match.player_one_goals !== undefined &&
-          match.player_two_goals !== null &&
-          match.player_two_goals !== undefined;
-
-        const scoreLabel = hasScore
-          ? ` (${match.player_one_goals} - ${match.player_two_goals})`
-          : "";
-
-        const row = document.createElement("tr");
-        row.innerHTML =
-          "<td><strong>" + (match.match_code || "") + "</strong></td>" +
-          "<td>" + (match.round_name || "") + "</td>" +
-          "<td>" +
-          (match.player_one || "") +
-          " vs " +
-          (match.player_two || "") +
-          scoreLabel +
-          "</td>" +
-          "<td>" + (match.match_time || "TBA") + "</td>" +
-          '<td><span class="status-pill ' + statusClass + '">' + statusText + "</span></td>";
-
-        tbody.appendChild(row);
-
-        if (matchSelect) {
+      if (matchSelect) {
+        result.data.forEach((match) => {
+          const statusText = match.status || "Scheduled";
           const opt = document.createElement("option");
           opt.value = match.id;
           opt.textContent = `${match.match_code}: ${match.player_one} vs ${match.player_two} (${statusText})`;
           matchSelect.appendChild(opt);
-        }
-      });
+        });
+      }
     } else {
+      cachedScheduleData = [];
       tbody.innerHTML =
         '<tr><td colspan="5" style="text-align: center;">No matches scheduled yet.</td></tr>';
     }
@@ -419,7 +383,65 @@ async function loadMatchSchedule() {
   }
 }
 
-// Supabase থেকে পয়েন্ট টেবিল লোড করার ফাংশন
+function renderScheduleRows() {
+  const tbody = document.getElementById("scheduleTableBody");
+  if (!tbody) return;
+
+  if (!cachedScheduleData.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="5" style="text-align: center;">No matches scheduled yet.</td></tr>';
+    return;
+  }
+
+  const searchVal = (document.getElementById("scheduleSearchInput")?.value || "").toLowerCase().trim();
+  const statusVal = document.getElementById("scheduleStatusSelect")?.value || "ALL";
+
+  const list = cachedScheduleData.filter((m) => {
+    const text = `${m.match_code || ""} ${m.round_name || ""} ${m.player_one || ""} ${m.player_two || ""}`.toLowerCase();
+    const matchText = text.includes(searchVal);
+    const matchStatus = statusVal === "ALL" || (m.status || "").toLowerCase() === statusVal.toLowerCase();
+    return matchText && matchStatus;
+  });
+
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No matching matches found.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = "";
+  list.forEach((match) => {
+    const statusText = match.status || "Scheduled";
+    let statusClass = "pending";
+    if (statusText.toLowerCase().includes("upcoming")) {
+      statusClass = "upcoming";
+    } else if (
+      statusText.toLowerCase().includes("done") ||
+      statusText.toLowerCase().includes("completed") ||
+      statusText.toLowerCase().includes("finished")
+    ) {
+      statusClass = "completed";
+    }
+
+    const hasScore =
+      match.player_one_goals !== null &&
+      match.player_one_goals !== undefined &&
+      match.player_two_goals !== null &&
+      match.player_two_goals !== undefined;
+
+    const scoreLabel = hasScore ? ` (${match.player_one_goals} - ${match.player_two_goals})` : "";
+
+    const row = document.createElement("tr");
+    row.innerHTML =
+      `<td><strong>${match.match_code || ""}</strong></td>` +
+      `<td>${match.round_name || ""}</td>` +
+      `<td>${match.player_one || ""} vs ${match.player_two || ""}${scoreLabel}</td>` +
+      `<td>${match.match_time || "TBA"}</td>` +
+      `<td><span class="status-pill ${statusClass}">${statusText}</span></td>`;
+    tbody.appendChild(row);
+  });
+}
+
+// ১৩. Supabase থেকে পয়েন্ট টেবিল লোড করা
 async function loadPointsTable() {
   const tbody = document.getElementById("standingsTableBody");
   if (!tbody) return;
@@ -437,14 +459,14 @@ async function loadPointsTable() {
 
         const row = document.createElement("tr");
         row.innerHTML =
-          "<td>" + (index + 1) + "</td>" +
-          "<td><strong>" + (team.player_name || "") + "</strong></td>" +
-          "<td>" + (team.played ?? 0) + "</td>" +
-          "<td>" + (team.won ?? 0) + "</td>" +
-          "<td>" + (team.drawn ?? 0) + "</td>" +
-          "<td>" + (team.lost ?? 0) + "</td>" +
-          "<td>" + gdFormatted + "</td>" +
-          "<td><strong>" + (team.points ?? 0) + "</strong></td>";
+          `<td>${index + 1}</td>` +
+          `<td><strong>${team.player_name || ""}</strong></td>` +
+          `<td>${team.played ?? 0}</td>` +
+          `<td>${team.won ?? 0}</td>` +
+          `<td>${team.drawn ?? 0}</td>` +
+          `<td>${team.lost ?? 0}</td>` +
+          `<td>${gdFormatted}</td>` +
+          `<td><strong>${team.points ?? 0}</strong></td>`;
 
         tbody.appendChild(row);
       });
@@ -459,8 +481,7 @@ async function loadPointsTable() {
   }
 }
 
-let savedAdminPin = "";
-
+// ১৪. অ্যাডমিন লগইন, ড্যাশবোর্ড ও ম্যাচ শিডিউল CRUD
 document.getElementById("adminLoginBtn")?.addEventListener("click", async () => {
   const pinInput = document.getElementById("adminPinInput")?.value.trim();
   const authMsg = document.getElementById("adminAuthMsg");
@@ -477,6 +498,131 @@ document.getElementById("adminLoginBtn")?.addEventListener("click", async () => 
   await loadAdminData();
 });
 
+document.getElementById("adminMatchForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msgEl = document.getElementById("adminMatchMsg");
+  const editId = document.getElementById("editMatchId")?.value.trim();
+
+  const payload = {
+    match_code: document.getElementById("adminMatchCode")?.value.trim(),
+    round_name: document.getElementById("adminRoundName")?.value.trim(),
+    player_one: document.getElementById("adminPlayerOne")?.value.trim(),
+    player_two: document.getElementById("adminPlayerTwo")?.value.trim(),
+    match_time: document.getElementById("adminMatchTime")?.value.trim(),
+    status: document.getElementById("adminMatchStatus")?.value || "Scheduled"
+  };
+
+  const url = editId ? `/api/admin/schedule/${editId}` : "/api/admin/schedule";
+  const method = editId ? "PUT" : "POST";
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-pin": savedAdminPin
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    if (!data.success) {
+      if (msgEl) {
+        msgEl.style.color = "#ff6b6b";
+        msgEl.textContent = data.error || "সংরক্ষণ করা যায়নি।";
+      }
+      return;
+    }
+
+    if (msgEl) {
+      msgEl.style.color = "#00ff99";
+      msgEl.textContent = data.message || "সফলভাবে সংরক্ষিত হয়েছে!";
+    }
+
+    resetAdminMatchForm();
+    await loadAdminData();
+    if (typeof loadMatchSchedule === "function") loadMatchSchedule();
+  } catch (err) {
+    if (msgEl) {
+      msgEl.style.color = "#ff6b6b";
+      msgEl.textContent = "Server error: " + err.message;
+    }
+  }
+});
+
+document.getElementById("cancelEditMatchBtn")?.addEventListener("click", resetAdminMatchForm);
+
+function resetAdminMatchForm() {
+  document.getElementById("adminMatchForm")?.reset();
+  const editIdInput = document.getElementById("editMatchId");
+  const titleEl = document.getElementById("adminMatchFormTitle");
+  const saveBtn = document.getElementById("saveMatchBtn");
+  const cancelBtn = document.getElementById("cancelEditMatchBtn");
+
+  if (editIdInput) editIdInput.value = "";
+  if (titleEl) titleEl.textContent = "Add New Match Schedule";
+  if (saveBtn) saveBtn.textContent = "Save Match Schedule";
+  if (cancelBtn) cancelBtn.style.display = "none";
+  const timeInput = document.getElementById("adminMatchTime");
+  if (timeInput && !timeInput.value) timeInput.value = "9:40 PM - 10:00 PM";
+}
+
+function startEditAdminMatch(id) {
+  const match = cachedAdminMatches.find((m) => String(m.id) === String(id));
+  if (!match) return;
+
+  document.getElementById("editMatchId").value = match.id;
+  document.getElementById("adminMatchCode").value = match.match_code || "";
+  document.getElementById("adminRoundName").value = match.round_name || "";
+  document.getElementById("adminPlayerOne").value = match.player_one || "";
+  document.getElementById("adminPlayerTwo").value = match.player_two || "";
+  document.getElementById("adminMatchTime").value = match.match_time || "";
+  document.getElementById("adminMatchStatus").value = match.status || "Scheduled";
+
+  document.getElementById("adminMatchFormTitle").textContent = `Edit Match (#${match.match_code || match.id})`;
+  document.getElementById("saveMatchBtn").textContent = "Update Match";
+  document.getElementById("cancelEditMatchBtn").style.display = "inline-block";
+  document.getElementById("adminMatchForm")?.scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteAdminMatch(id) {
+  if (!confirm("এই ম্যাচ শিডিউলটি মুছে ফেলতে চান?")) return;
+  await fetch(`/api/admin/schedule/${id}`, {
+    method: "DELETE",
+    headers: { "x-admin-pin": savedAdminPin }
+  });
+  await loadAdminData();
+  if (typeof loadMatchSchedule === "function") loadMatchSchedule();
+}
+
+function renderAdminSchedule(matches) {
+  cachedAdminMatches = matches || [];
+  const tbody = document.getElementById("adminScheduleBody");
+  if (!tbody) return;
+
+  if (!cachedAdminMatches.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No matches scheduled yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = "";
+  cachedAdminMatches.forEach((m) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td><strong>${m.match_code || ""}</strong></td>
+      <td>${m.round_name || ""}</td>
+      <td>${m.player_one || ""} vs ${m.player_two || ""}</td>
+      <td>${m.match_time || ""}</td>
+      <td>${m.status || "Scheduled"}</td>
+      <td style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" onclick="startEditAdminMatch(${m.id})" style="background:#00b894; color:#000; padding:6px 10px; font-weight:600;">Edit</button>
+        <button type="button" onclick="deleteAdminMatch(${m.id})" style="background:#ff4757; color:#fff; padding:6px 10px;">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
 document.getElementById("refreshAdminBtn")?.addEventListener("click", () => {
   if (savedAdminPin) loadAdminData();
 });
@@ -487,15 +633,19 @@ async function loadAdminData() {
   const dashboard = document.getElementById("adminDashboard");
 
   try {
-    const [subRes, playerRes] = await Promise.all([
+    const [subRes, playerRes, scheduleRes, hofRes] = await Promise.all([
       fetch("/api/admin/submissions", {
         headers: { "x-admin-pin": savedAdminPin }
       }),
-      fetch("/api/players")
+      fetch("/api/players"),
+      fetch("/api/schedule"),
+      fetch("/api/hall-of-fame")
     ]);
 
     const subData = await subRes.json();
     const playerData = await playerRes.json();
+    const scheduleData = await scheduleRes.json();
+    const hofData = await hofRes.json();
 
     if (!subData.success) {
       if (authMsg) {
@@ -510,6 +660,8 @@ async function loadAdminData() {
 
     renderAdminSubmissions(subData.data || []);
     renderAdminPlayers(playerData.data || []);
+    renderAdminSchedule(scheduleData.data || []);
+    renderAdminHof(hofData.data || []);
   } catch (err) {
     if (authMsg) {
       authMsg.style.color = "#ff6b6b";
@@ -590,93 +742,130 @@ async function deleteAdminPlayer(id) {
   if (typeof loadRegisteredPlayers === "function") loadRegisteredPlayers();
 }
 
-let cachedScheduleData = [];
-let cachedPlayersData = [];
+// ১৫. Hall of Fame লোড ও অ্যাডমিন ম্যানেজমেন্ট
+async function loadHallOfFame() {
+  const grid = document.getElementById("hallOfFameGrid");
+  if (!grid) return;
 
-document.getElementById("scheduleSearchInput")?.addEventListener("input", renderScheduleRows);
-document.getElementById("scheduleStatusSelect")?.addEventListener("change", renderScheduleRows);
-document.getElementById("playerSearchInput")?.addEventListener("input", renderPlayerCards);
+  try {
+    const res = await fetch("/api/hall-of-fame");
+    const result = await res.json();
 
-function renderScheduleRows() {
-  const tbody = document.getElementById("scheduleTableBody");
+    if (!result.success || !Array.isArray(result.data) || result.data.length === 0) {
+      grid.innerHTML =
+        '<p style="text-align: center; grid-column: 1 / -1; color: #aaa;">এখনো কোনো চ্যাম্পিয়ন রেকর্ড যুক্ত করা হয়নি।</p>';
+      return;
+    }
+
+    grid.innerHTML = "";
+    result.data.forEach((item) => {
+      const champImg = item.champion_photo ? `/uploads/${item.champion_photo}` : "sefc.jpeg";
+      const runnerImg = item.runner_up_photo ? `/uploads/${item.runner_up_photo}` : "sefc.jpeg";
+
+      const card = document.createElement("div");
+      card.className = "hof-card";
+      card.innerHTML = `
+        <div class="hof-header">
+          <h3>${item.tournament_name || ""}</h3>
+          <span class="hof-season">${item.season_year || ""}</span>
+        </div>
+        <div class="hof-podium">
+          <div class="hof-player champion">
+            <img src="${champImg}" alt="${item.champion_name || "Champion"}">
+            <div><span class="hof-rank gold">CHAMPION</span></div>
+            <h4>${item.champion_name || ""}</h4>
+          </div>
+          <div class="hof-player">
+            <img src="${runnerImg}" alt="${item.runner_up_name || "Runner-Up"}">
+            <div><span class="hof-rank silver">RUNNER-UP</span></div>
+            <h4>${item.runner_up_name || ""}</h4>
+          </div>
+        </div>
+        <div class="hof-footer">
+          <span>Final Score: <strong>${item.final_score || "N/A"}</strong></span>
+          <span>${item.highlight_note || ""}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  } catch (err) {
+    console.error("Failed to load Hall of Fame:", err);
+    grid.innerHTML =
+      '<p style="text-align: center; grid-column: 1 / -1; color: #ff6b6b;">Could not load Hall of Fame.</p>';
+  }
+}
+
+document.getElementById("adminHofForm")?.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const msgEl = document.getElementById("adminHofMsg");
+  const formData = new FormData(this);
+
+  if (msgEl) {
+    msgEl.style.color = "#00ff99";
+    msgEl.textContent = "Saving Hall of Fame record...";
+  }
+
+  try {
+    const res = await fetch("/api/admin/hall-of-fame", {
+      method: "POST",
+      headers: { "x-admin-pin": savedAdminPin },
+      body: formData
+    });
+    const data = await res.json();
+
+    if (!data.success) {
+      if (msgEl) {
+        msgEl.style.color = "#ff6b6b";
+        msgEl.textContent = data.error || "সংরক্ষণ করা যায়নি।";
+      }
+      return;
+    }
+
+    if (msgEl) {
+      msgEl.style.color = "#00ff99";
+      msgEl.textContent = data.message;
+    }
+    this.reset();
+    await loadAdminData();
+    loadHallOfFame();
+  } catch (err) {
+    if (msgEl) {
+      msgEl.style.color = "#ff6b6b";
+      msgEl.textContent = "Server error: " + err.message;
+    }
+  }
+});
+
+function renderAdminHof(records) {
+  const tbody = document.getElementById("adminHofBody");
   if (!tbody) return;
 
-  const searchVal = (document.getElementById("scheduleSearchInput")?.value || "").toLowerCase().trim();
-  const statusVal = document.getElementById("scheduleStatusSelect")?.value || "ALL";
-
-  const list = cachedScheduleData.filter((m) => {
-    const text = `${m.match_code || ""} ${m.round_name || ""} ${m.player_one || ""} ${m.player_two || ""}`.toLowerCase();
-    const matchText = text.includes(searchVal);
-    const matchStatus = statusVal === "ALL" || (m.status || "").toLowerCase() === statusVal.toLowerCase();
-    return matchText && matchStatus;
-  });
-
-  if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No matching matches found.</td></tr>';
+  if (!records.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No Hall of Fame records yet.</td></tr>';
     return;
   }
 
   tbody.innerHTML = "";
-  list.forEach((match) => {
-    const statusText = match.status || "Scheduled";
-    let statusClass = "pending";
-    if (statusText.toLowerCase().includes("upcoming")) statusClass = "upcoming";
-    else if (
-      statusText.toLowerCase().includes("done") ||
-      statusText.toLowerCase().includes("completed") ||
-      statusText.toLowerCase().includes("finished")
-    ) {
-      statusClass = "completed";
-    }
-
-    const hasScore =
-      match.player_one_goals !== null &&
-      match.player_one_goals !== undefined &&
-      match.player_two_goals !== null &&
-      match.player_two_goals !== undefined;
-
-    const scoreLabel = hasScore ? ` (${match.player_one_goals} - ${match.player_two_goals})` : "";
-
+  records.forEach((r) => {
     const row = document.createElement("tr");
-    row.innerHTML =
-      "<td><strong>" + (match.match_code || "") + "</strong></td>" +
-      "<td>" + (match.round_name || "") + "</td>" +
-      "<td>" + (match.player_one || "") + " vs " + (match.player_two || "") + scoreLabel + "</td>" +
-      "<td>" + (match.match_time || "TBA") + "</td>" +
-      '<td><span class="status-pill ' + statusClass + '">' + statusText + "</span></td>";
+    row.innerHTML = `
+      <td><strong>${r.tournament_name || ""}</strong></td>
+      <td>${r.season_year || ""}</td>
+      <td style="color:#ffd700;"><strong>${r.champion_name || ""}</strong></td>
+      <td>${r.runner_up_name || ""}</td>
+      <td>${r.final_score || "-"}</td>
+      <td><button type="button" onclick="deleteAdminHof(${r.id})" style="background:#ff4757; color:#fff; padding:6px 12px;">Delete</button></td>
+    `;
     tbody.appendChild(row);
   });
 }
 
-function renderPlayerCards() {
-  if (!cachedPlayersData.length) return;
-  const container = document.querySelector(".player-container");
-  if (!container) return;
-
-  const q = (document.getElementById("playerSearchInput")?.value || "").toLowerCase().trim();
-  const filtered = cachedPlayersData.filter((p) => {
-    const str = `${p.player_name || ""} ${p.game_name || p.game_id || ""} ${p.highest_division || ""}`.toLowerCase();
-    return str.includes(q);
+async function deleteAdminHof(id) {
+  if (!confirm("এই Hall of Fame রেকর্ডটি মুছে ফেলতে চান?")) return;
+  await fetch(`/api/admin/hall-of-fame/${id}`, {
+    method: "DELETE",
+    headers: { "x-admin-pin": savedAdminPin }
   });
-
-  container.innerHTML = "";
-  if (!filtered.length) {
-    container.innerHTML = '<p style="text-align:center; grid-column:1/-1;">No matching players found.</p>';
-    return;
-  }
-
-  filtered.forEach((player) => {
-    const card = document.createElement("div");
-    card.className = "player-card";
-    const photoSrc = player.photo ? "/uploads/" + player.photo : "sefc.jpeg";
-    const gameUsername = player.game_name || player.game_id || "N/A";
-
-    card.innerHTML =
-      '<img src="' + photoSrc + '" alt="' + (player.player_name || "Player") + '">' +
-      "<h3>" + (player.player_name || "") + "</h3>" +
-      "<p>Game Username: " + gameUsername + "</p>" +
-      "<p>Highest Division: " + (player.highest_division || "") + "</p>" +
-      '<p><a href="' + (player.facebook_profile || "#") + '" target="_blank" style="color: #00ff99; text-decoration: none;">Facebook Profile</a></p>';
-    container.appendChild(card);
-  });
+  await loadAdminData();
+  loadHallOfFame();
 }
